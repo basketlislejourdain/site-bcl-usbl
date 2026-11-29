@@ -61,7 +61,7 @@ a{color:#0D1117}a:hover{color:#C2361B}
           <li>18 ans et plus : certificat médical de moins de 6 mois, avec la mention « en compétition » pour les joueurs ; il vaut 3 saisons, avec le questionnaire de santé entre-temps</li>
           <li>Photo d'identité</li>
           <li>Autorisation parentale et droit à l'image (mineurs)</li>
-          <li>Justificatif d’aide le cas échéant (Pass’Sport, coupons sport…)</li>
+          <li>Code d’aide le cas échéant (Pass’Sport, Pass’Club 32)</li>
         </ul>
       </div>
       <div style="flex: 1 1 380px; background: #FFFFFF; border-radius: 10px; padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; justify-content: space-between">
@@ -79,25 +79,65 @@ a{color:#0D1117}a:hover{color:#C2361B}
 
   <!-- Tarifs -->
   <section id="tarifs" style="max-width: 1320px; margin: 0 auto; padding: 72px 32px 0; display: flex; flex-direction: column; gap: 20px">
-    <h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 56px; line-height: 1; text-transform: uppercase">Tarifs</h2>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+      <h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 56px; line-height: 1; text-transform: uppercase">Tarifs 2026-2027</h2>
+      <span style="background: #0D1117; color: #FFFFFF; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 17px; text-transform: uppercase; padding: 8px 14px; border-radius: 4px">Tee-shirt offert avec chaque licence</span>
+    </div>
+    <p style="margin: 0; font-size: 16px; color: #2B3340">Mêmes tarifs au BCL (filles) et à l’USBL (garçons).</p>
     <div style="background: #FFFFFF; border-radius: 10px; overflow-x: auto">
-      <table style="width: 100%; border-collapse: collapse; font-size: 16px; min-width: 600px">
+      <table style="width: 100%; border-collapse: collapse; font-size: 16px; min-width: 560px">
         <thead>
           <tr style="background: #0D1117; color: #FFFFFF; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; font-size: 15px; text-align: left">
-            <th scope="col" style="padding: 12px 18px">Catégorie</th><th scope="col" style="padding: 12px 18px">Filles · BCL</th><th scope="col" style="padding: 12px 18px">Garçons · USBL</th><th scope="col" style="padding: 12px 18px">Ce qui est compris</th>
+            <th scope="col" style="padding: 12px 18px">Catégorie</th><th scope="col" style="padding: 12px 18px">Années de naissance</th><th scope="col" style="padding: 12px 18px; text-align: right">Tarif</th>
           </tr>
         </thead>
         <tbody>
           <sc-for list="{{prices}}" as="p" hint-placeholder-count="8">
             <tr style="border-bottom: 1px solid #E4E0D8">
-              <th scope="row" style="padding: 12px 18px; text-align: left; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 20px">{{p}}</th>
-              <td style="padding: 12px 18px">[xxx €]</td><td style="padding: 12px 18px">[xxx €]</td><td style="padding: 12px 18px; color: #4A5260">[licence, assurance, maillot…]</td>
+              <th scope="row" style="padding: 12px 18px; text-align: left; font-family: 'Big Shoulders Display', sans-serif; font-weight: 800; font-size: 20px">{{p.c}}</th>
+              <td style="padding: 12px 18px; color: #2B3340">{{p.a}}</td>
+              <td style="padding: 12px 18px; text-align: right; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 22px">{{p.p}}</td>
             </tr>
           </sc-for>
         </tbody>
       </table>
     </div>
-    <p style="margin: 0; font-size: 15px; color: #4A5260">Réductions pour les familles, Pass’Sport accepté et paiement en plusieurs fois possible : montants précisés prochainement.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <span style="flex: 1 1 300px; background: #FDECEA; border-left: 5px solid #E0301E; border-radius: 6px; padding: 12px 16px; font-size: 16px"><strong>Réduction famille : −10 %</strong> sur chaque licence supplémentaire de la même famille (hors licence la plus chère).</span>
+      <span style="flex: 1 1 300px; background: #FFFFFF; border-left: 5px solid #0D1117; border-radius: 6px; padding: 12px 16px; font-size: 16px"><strong>Mutation : + 60 €</strong> à partir de la catégorie U14.</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px">
+      <div style="background: #FFFFFF; border-radius: 10px; padding: 24px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px">
+        <h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase">Payer la licence</h3>
+        <ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; color: #2B3340; display: flex; flex-direction: column; gap: 6px">
+          <li>En ligne sur <strong>HelloAsso</strong>, lors de l’inscription ou du renouvellement</li>
+          <li>Par <strong>virement</strong>, en indiquant le nom et le prénom du joueur ou de la joueuse, et en prévenant le secrétariat du club (RIB fourni par le club)</li>
+          <li>Par <strong>chèques-vacances</strong> ou <strong>coupons sport</strong> correctement remplis</li>
+          <li>Par <strong>chèque</strong> à l’ordre du club (nom, prénom et catégorie au dos)</li>
+        </ul>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 10px; padding: 24px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px">
+        <h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase">Aides</h3>
+        <ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; color: #2B3340; display: flex; flex-direction: column; gap: 6px">
+          <li><strong>Pass’Sport (État)</strong> : transmettez au club le code reçu.</li>
+          <li><strong>Pass’Club 32</strong> : faites la demande sur <a href="https://mesdemarches.gers.fr" target="_blank" rel="noopener" style="color: #E0301E">mesdemarches.gers.fr</a>, puis transmettez au club le code reçu par e-mail.</li>
+          <li>Les deux aides se cumulent, mais pour une seule association.</li>
+        </ul>
+      </div>
+      <div style="background: #FFFFFF; border-radius: 10px; padding: 24px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 300px">
+        <h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase">Assurance</h3>
+        <ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.55; color: #2B3340; display: flex; flex-direction: column; gap: 6px">
+          <li>Options FFBB : A = 2,09 € ; B = 6,27 € ; C(A) = 2,59 € ; C(B) = 6,77 €.</li>
+          <li>Si vous refusez l’assurance FFBB, fournissez une <strong>attestation de responsabilité civile</strong> couvrant les activités sportives.</li>
+          <li>L’assurance FFBB prend souvent le relais de votre assurance personnelle.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="background: #0D1117; color: #FFFFFF; border-radius: 10px; padding: 20px 28px; display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 16px; line-height: 1.5">
+      <span><strong>Le club valide la licence uniquement après paiement.</strong></span>
+      <span>Aucun document ni paiement ne doit passer par l’entraîneur.</span>
+      <span style="color: #B8C0CC">Secrétariat : filles <a href="mailto:bclislois32@gmail.com" style="color: #FFFFFF">bclislois32@gmail.com</a> · garçons <a href="mailto:leclubusbl32@gmail.com" style="color: #FFFFFF">leclubusbl32@gmail.com</a></span>
+    </div>
   </section>
 
   <!-- FAQ -->
@@ -191,18 +231,27 @@ class Component extends DCLogic {
   renderVals() {
     const steps = [
       { n: '1', t: 'Choisir sa catégorie', d: 'Selon l’année de naissance. Filles au BCL, garçons à l’USBL. Deux séances d’essai possibles.' },
-      { n: '2', t: 'Faire la demande', d: 'Écrivez au club (boutons ci-dessous) : il vous envoie le lien de licence FFBB à remplir.' },
+      { n: '2', t: 'Faire la demande', d: 'Écrivez au club (boutons ci-dessous) : vous recevez un lien de no-reply@ffbb.com, à suivre jusqu’au bout.' },
       { n: '3', t: 'Fournir les pièces', d: 'Santé, photo, autorisations : tout se dépose en ligne.' },
-      { n: '4', t: 'Régler la cotisation', d: 'En ligne sur HelloAsso, en une ou plusieurs fois, ou avec les aides acceptées.' },
-      { n: '5', t: 'C’est parti !', d: 'Licence validée : rendez-vous au prochain entraînement.' }
+      { n: '4', t: 'Régler la cotisation', d: 'HelloAsso, virement, chèque, chèques-vacances ou coupons sport, et aides Pass’Sport et Pass’Club 32.' },
+      { n: '5', t: 'C’est parti !', d: 'Le club valide la licence après paiement : rendez-vous au prochain entraînement.' }
     ];
-    const prices = ['U5–U7', 'U9', 'U11', 'U13', 'U15', 'U18', 'Seniors', 'Loisirs'];
+    const prices = [
+      { c: 'Micro-basket', a: '2022 et 2023', p: '110 €' },
+      { c: 'U6–U7', a: '2020 et 2021', p: '150 €' },
+      { c: 'U8–U9', a: '2018 et 2019', p: '185 €' },
+      { c: 'U10–U11', a: '2016 et 2017', p: '190 €' },
+      { c: 'U12–U13', a: '2014 et 2015', p: '200 €' },
+      { c: 'U15', a: '2012 et 2013', p: '200 €' },
+      { c: 'U18 à seniors', a: '2011 et avant', p: '220 €' },
+      { c: 'Loisirs mixte', a: 'Adultes', p: '110 €' }
+    ];
     const faqRaw = [
       ['À partir de quel âge peut-on jouer ?', 'Dès 4 ans, en micro-basket. Catégories 2026-2027 selon l’année de naissance : U5 (2022-2023), U7 (2020-2021), U9 (2018-2019), U11 (2016-2017), U13 (2014-2015), U15 (2012-2013), U18 (2009 à 2011), seniors (2008 et avant).'],
       ['Mon enfant peut-il faire un essai ?', 'Oui : deux séances d’essai gratuites avant de prendre sa licence. Écrivez au club (filles : BCL, garçons : USBL) pour convenir d’une date.'],
       ['Pourquoi deux clubs ?', 'L’USBL accueille les garçons, le BCL les filles. Les deux clubs travaillent ensemble : même gymnase, même site, mêmes événements.'],
-      ['Combien coûte la licence et que comprend-elle ?', 'Voir le tableau des tarifs ci-dessus. [Détail : licence FFBB, assurance, équipement.]'],
-      ['Quelles aides sont acceptées ?', 'Le Pass’Sport est accepté, des réductions existent pour les familles et le paiement peut se faire en plusieurs fois. Les montants seront précisés prochainement.'],
+      ['Combien coûte la licence et que comprend-elle ?', 'De 110 € (micro-basket, loisirs) à 220 € (U18 à seniors), avec les mêmes tarifs au BCL et à l’USBL. Un tee-shirt est offert avec chaque licence. Réduction famille de 10 % sur chaque licence supplémentaire ; mutation : + 60 € à partir de U14. Détail dans le tableau des tarifs.'],
+      ['Quelles aides sont acceptées ?', 'Pass’Sport (État) et Pass’Club 32 (demande sur mesdemarches.gers.fr), cumulables pour une seule association : transmettez le code reçu au club. Chèques-vacances et coupons sport sont acceptés, et la réduction famille s’applique dès la deuxième licence.'],
       ['Les parents doivent-ils s’impliquer ?', 'Le club vit grâce aux bénévoles : table de marque, transport, buvette. Chacun aide à sa mesure. Voir l’espace bénévoles.'],
       ['Où et quand ont lieu les entraînements ?', 'Consultez le planning sur la page Équipes, filtrable filles / garçons.']
     ];
