@@ -93,5 +93,31 @@
     document.body.insertBefore(el, document.body.firstChild);
   }
 
+  // Données structurées « Event » pour Google (page Événements et accueil)
+  function eventsJsonLd() {
+    try {
+      if (!/(^\/$|index\.html$|evenements\.html$)/.test(location.pathname)) return;
+      var base = location.origin + '/';
+      var items = evenements().filter(function (e) { return e.date; }).slice(0, 20).map(function (e) {
+        var o = { '@type': 'SportsEvent', name: e.titre, startDate: e.date,
+          eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+          location: { '@type': 'Place', name: e.lieu || 'L\'Isle-Jourdain', address: { '@type': 'PostalAddress', addressLocality: 'L\'Isle-Jourdain', postalCode: '32600', addressCountry: 'FR' } },
+          organizer: e.club === 'usbl' ? { '@id': base + '#usbl' } : e.club === 'bcl' ? { '@id': base + '#bcl' } : [{ '@id': base + '#bcl' }, { '@id': base + '#usbl' }],
+          url: base + 'evenements.html' };
+        if (e.dateFin) o.endDate = e.dateFin;
+        if (e.details) o.description = e.details;
+        if (e.image) o.image = new URL(e.image, base).href;
+        return o;
+      });
+      if (!items.length) return;
+      var old = document.getElementById('ld-evenements'); if (old) old.remove();
+      var sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.id = 'ld-evenements';
+      sc.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': items });
+      document.head.appendChild(sc);
+    } catch (err) { /* rien */ }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(eventsJsonLd, 1500); });
+  else setTimeout(eventsJsonLd, 1500);
+
   window.Contenu = { actus: actus, evenements: evenements, parMois: parMois, albums: albums, bandeau: bandeau, club: club };
 })();

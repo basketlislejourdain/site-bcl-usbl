@@ -18,16 +18,24 @@ SITE_CFG = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
 
 # page de sortie : (maquette ordinateur, maquette mobile, titre, description)
 PAGES = {
-    "index": ("MainV2", "Mobile", "Basketball à L'Isle-Jourdain — BCL et USBL",
-              "Basket Club Lislois (section féminine) et USBL (section masculine) : deux clubs, un même parquet à L'Isle-Jourdain."),
-    "clubs": ("Clubs", "MClubs", "Les clubs", "Histoire, valeurs, bureaux et salles du BCL et de l'USBL."),
-    "engagements": ("Engagements", "MEngagements", "Nos engagements", "Citoyenneté, sport santé et lutte contre les violences : ce que font le BCL et l'USBL au-delà du terrain."),
-    "equipes": ("Equipes", "MEquipes", "Équipes et créneaux", "Toutes les équipes du BCL et de l'USBL, des U5 aux seniors, avec coachs et créneaux d'entraînement 2026-2027."),
-    "matchs": ("Matchs", "MMatchs", "Matchs et résultats", "Calendrier, résultats et classements des équipes du BCL et de l'USBL."),
-    "evenements": ("Evenements", "MEvenements", "Événements", "Agenda et retours en images des événements du BCL et de l'USBL."),
-    "partenaires": ("Partenaires", "MPartenaires", "Partenaires", "Devenir partenaire du basket à L'Isle-Jourdain : offres et bon de commande."),
-    "benevoles": ("Benevoles", "MBenevoles", "Bénévoles", "Rejoindre les bénévoles du BCL et de l'USBL."),
-    "infos": ("Infos", "MInfos", "Infos et contact", "Inscription, catégories, pièces à fournir, salles, contact et mentions légales."),
+    "index": ("MainV2", "Mobile", "Club de basket à L'Isle-Jourdain (Gers) | BCL & USBL",
+              "Club de basket à L'Isle-Jourdain (32, Gers) : le BCL pour les filles, l'USBL pour les garçons. Mini-basket dès 4 ans, jeunes, seniors et loisirs. Inscriptions 2026-2027."),
+    "clubs": ("Clubs", "MClubs", "Les clubs BCL et USBL | Basket L'Isle-Jourdain",
+              "Histoire, valeurs, bureaux et salles du Basket Club Lislois (filles) et de l'USBL (garçons), les deux clubs de basket de L'Isle-Jourdain dans le Gers."),
+    "engagements": ("Engagements", "MEngagements", "Nos engagements | Basket L'Isle-Jourdain",
+              "Citoyenneté, sport santé et lutte contre les violences : les engagements du BCL et de l'USBL, clubs de basket de L'Isle-Jourdain (Gers)."),
+    "equipes": ("Equipes", "MEquipes", "Équipes et horaires d'entraînement | Basket L'Isle-Jourdain",
+              "Toutes les équipes de basket de L'Isle-Jourdain, du mini-basket (U5) aux seniors : coachs, salles et horaires d'entraînement 2026-2027, filles et garçons."),
+    "matchs": ("Matchs", "MMatchs", "Matchs et résultats | Basket L'Isle-Jourdain",
+              "Matchs de la semaine, calendrier et résultats des équipes du BCL et de l'USBL, le basket à L'Isle-Jourdain (Gers). Données FFBB à jour."),
+    "evenements": ("Evenements", "MEvenements", "Événements et tournois | Basket L'Isle-Jourdain",
+              "Tournois, stages, soirées et assemblées : l'agenda et les photos des événements du basket à L'Isle-Jourdain (BCL et USBL)."),
+    "partenaires": ("Partenaires", "MPartenaires", "Devenir partenaire | Basket L'Isle-Jourdain",
+              "Entreprises et commerçants : soutenez le basket à L'Isle-Jourdain. Offres de partenariat, mécénat et bon de commande BCL / USBL 2026-2027."),
+    "benevoles": ("Benevoles", "MBenevoles", "Devenir bénévole | Basket L'Isle-Jourdain",
+              "Donnez un coup de main au BCL et à l'USBL : découvrez les missions bénévoles du basket à L'Isle-Jourdain (Gers)."),
+    "infos": ("Infos", "MInfos", "Inscription, tarifs et contact | Basket L'Isle-Jourdain",
+              "S'inscrire au basket à L'Isle-Jourdain : tarifs 2026-2027, catégories par année de naissance, pièces à fournir, séances d'essai, salles et contact."),
 }
 SHARED = ["Header", "Footer", "MHeader", "MFooter", "MMenu"]
 
@@ -116,11 +124,20 @@ HEAD = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">{robots}
+<link rel="canonical" href="{canon}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Basket L'Isle-Jourdain · BCL &amp; USBL">
+<meta property="og:url" content="{canon}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{base}assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D1117">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+{jsonld}
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
@@ -135,6 +152,51 @@ HEAD = """<!doctype html>
 <body>
 <div id="app">{fallback}</div>
 """
+
+
+def _faq_pairs():
+    """Questions-réponses de la FAQ (page Infos), pour Google."""
+    src = (SRC / "pages" / "Infos.dc.html").read_text(encoding="utf-8")
+    block = src[src.find("const faqRaw = ["):]
+    block = block[:block.find("];")]
+    return re.findall(r"\[\s*'((?:[^'\\]|\\.)*)'\s*,\s*'((?:[^'\\]|\\.)*)'\s*\]", block)
+
+
+def jsonld(slug, base, canon, title):
+    """Données structurées schema.org (clubs, site, FAQ, fil d'Ariane)."""
+    if not base:
+        return ""
+    salle = {"@type": "Place", "name": "Gasco'Sports",
+             "address": {"@type": "PostalAddress", "streetAddress": "33 rue de Rozès", "postalCode": "32600",
+                         "addressLocality": "L'Isle-Jourdain", "addressRegion": "Occitanie", "addressCountry": "FR"},
+             "geo": {"@type": "GeoCoordinates", "latitude": 43.6057, "longitude": 1.0782}}
+    ffbb = {"@type": "SportsOrganization", "name": "Fédération Française de Basketball", "url": "https://www.ffbb.com"}
+    insta = "https://www.instagram.com/usbl_bcl32/"
+    clubs = [
+        {"@type": "SportsOrganization", "@id": base + "#bcl", "name": "Basket Club Lislois", "alternateName": "BCL",
+         "description": "Section féminine du basket à L'Isle-Jourdain (Gers), du mini-basket aux seniors.",
+         "sport": "Basketball", "url": base + "clubs.html#bcl", "email": "bclislois32@gmail.com",
+         "logo": base + "assets/img/c5c3fe201d7f7c8fa6e0dab2d91c204f.webp", "location": salle, "address": salle["address"],
+         "areaServed": "L'Isle-Jourdain, Gers", "memberOf": ffbb, "sameAs": [insta]},
+        {"@type": "SportsOrganization", "@id": base + "#usbl", "name": "USBL", "alternateName": ["US Basket L'Isle-Jourdain", "Les Spartiates"],
+         "description": "Section masculine du basket à L'Isle-Jourdain (Gers), du mini-basket aux seniors.",
+         "sport": "Basketball", "url": base + "clubs.html#usbl", "email": "leclubusbl32@gmail.com",
+         "logo": base + "assets/img/bbd5c9e526a35a3f5e0473ee5c4e7bd9.webp", "location": salle, "address": salle["address"],
+         "areaServed": "L'Isle-Jourdain, Gers", "memberOf": ffbb, "sameAs": [insta]},
+    ]
+    site = {"@type": "WebSite", "@id": base + "#site", "url": base, "name": "Basket L'Isle-Jourdain · BCL & USBL",
+            "inLanguage": "fr-FR", "publisher": [{"@id": base + "#bcl"}, {"@id": base + "#usbl"}]}
+    graph = [site] + clubs
+    if slug != "index":
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": base},
+            {"@type": "ListItem", "position": 2, "name": title.split(" | ")[0], "item": canon}]})
+    if slug == "infos":
+        clean = lambda t: t.replace("\\'", "'")
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": clean(q), "acceptedAnswer": {"@type": "Answer", "text": clean(a)}} for q, a in _faq_pairs()]})
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{data}</script>'
 
 
 def esc(s):
@@ -165,11 +227,13 @@ def build():
     for slug, (desk, mob, title, desc) in PAGES.items():
         d, m = load(desk), load(mob)
         styles = "\n".join(dict.fromkeys(s for s in [d["styles"], m["styles"]] if s))
-        full_title = title if slug == "index" else f"{title} — Basketball à L'Isle-Jourdain"
+        full_title = title
         fb = prerender / f"{slug}.html"
         fallback = fb.read_text(encoding="utf-8") if fb.exists() else ""
         robots = '\n<meta name="robots" content="noindex, nofollow">' if SITE_CFG.get("preview") else ""
-        html = HEAD.format(title=esc(full_title), desc=esc(desc), base=base, styles=styles, fallback=fallback, robots=robots)
+        canon = base + ("" if slug == "index" else slug + ".html")
+        html = HEAD.format(title=esc(full_title), desc=esc(desc), base=base, canon=canon, jsonld=jsonld(slug, base, canon, full_title),
+                           styles=styles, fallback=fallback, robots=robots)
         for n in SHARED:
             html += component_block(n, comps[n])
         html += component_block(desk, d) + component_block(mob, m)
@@ -181,11 +245,15 @@ def build():
             v = hashlib.sha1(f.read_bytes()).hexdigest()[:8] if f.exists() else "0"
             return f'{m.group(1)}="{m.group(2)}?v={v}"'
         html = re.sub(r'(src|href)="(assets/(?:js|css|fonts)/[^"?]+)"', versioned, html)
+        # images hors logos : chargement différé (pages plus rapides, meilleur score Google)
+        html = re.sub(r'<img(?![^>]*\bloading=)(?![^>]*alt="Logo)', '<img loading="lazy" decoding="async"', html)
         (OUT / f"{slug}.html").write_text(html, encoding="utf-8")
     # nom de domaine
     if SITE_CFG.get("domain"):
         (OUT / "CNAME").write_text(SITE_CFG["domain"] + "\n", encoding="utf-8")
-        urls = "".join(f"<url><loc>{base}{'' if s == 'index' else s + '.html'}</loc></url>" for s in PAGES)
+        today = __import__("datetime").date.today().isoformat()
+        urls = "".join(f"<url><loc>{base}{'' if s == 'index' else s + '.html'}</loc><lastmod>{today}</lastmod>"
+                       f"<priority>{'1.0' if s == 'index' else '0.8' if s in ('infos', 'equipes', 'matchs') else '0.6'}</priority></url>" for s in PAGES)
         (OUT / "sitemap.xml").write_text(
             f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
         (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: {base}sitemap.xml\n", encoding="utf-8")
