@@ -353,8 +353,9 @@ dialog .in{padding:20px}
     listTab(zone, 'evenements', {
       title: 'Agenda', addLabel: 'Un événement', help: 'Les événements passés disparaissent seuls du site. Sans date précise, indiquez le mois prévu, ou laissez vide (« Date à venir »).',
       sort: function (a, b) { return (a.date || a.mois || '9999').localeCompare(b.date || b.mois || '9999'); },
+      thumb: function (x) { return x.image; },
       meta: function (x) { return [x.date ? fmtDate(x.date) : x.mois ? 'Mois : ' + fmtDate(x.mois) : (x.periode || 'Date à venir'), x.type, x.lieu].filter(Boolean).join(' · '); },
-      blank: function () { return { club: ME.club || 'commun', titre: '', type: 'Tournois', date: '', dateFin: '', mois: '', periode: '', heure: '', lieu: '', details: '' }; },
+      blank: function () { return { club: ME.club || 'commun', titre: '', type: 'Tournois', date: '', dateFin: '', mois: '', periode: '', heure: '', lieu: '', details: '', image: '' }; },
       form: function (x) {
         var titre = input('text', x.titre, { required: true, maxlength: 140 });
         var club = select(clubOptions(), x.club), type = select(TYPES_EV.map(function (t) { return [t, t]; }), x.type);
@@ -363,10 +364,12 @@ dialog .in{padding:20px}
         var lieu = h('input', { type: 'text', value: x.lieu || '', maxlength: 120, list: 'salles' });
         var salles = h('datalist', { id: 'salles' }, ['Gasco’Sports', 'Halle des sports Louise-Michel', 'Salle polyvalente Yves-Caubet', 'Complexe Lœtitia-Moussard-Loubens'].map(function (s) { return h('option', { value: s }); }));
         var details = h('textarea', { maxlength: 300, placeholder: 'Public, tarif, inscription…' }); details.value = x.details || '';
+        var photo = photoPicker('Image, icône ou logo (facultatif) : affiché à gauche de la date', x.image ? [x.image] : [], false);
         return { el: h('div', {}, field('Nom de l’événement', titre), h('div', { class: 'grid2' }, field('Club', club), field('Type', type), field('Date', date, 'Si elle est connue'), field('Heure', heure, 'Facultatif'),
-            field('Sinon, mois prévu', mois), field('Sinon, période', periode)), field('Lieu', lieu, 'Choisissez une salle ou tapez un autre lieu'), salles, field('Détails', details)),
+            field('Sinon, mois prévu', mois), field('Sinon, période', periode)), field('Lieu', lieu, 'Choisissez une salle ou tapez un autre lieu'), salles, field('Détails', details), photo.el),
           read: function () {
-            return Object.assign({}, x, { titre: titre.value.trim(), club: club.value, type: type.value, date: date.value, mois: date.value ? '' : mois.value, periode: date.value || mois.value ? '' : periode.value.trim(),
+            if (photo.busy()) throw new Error('Attendez la fin de l’envoi de l’image.');
+            return Object.assign({}, x, { image: photo.value()[0] || '', titre: titre.value.trim(), club: club.value, type: type.value, date: date.value, mois: date.value ? '' : mois.value, periode: date.value || mois.value ? '' : periode.value.trim(),
               heure: heure.value.trim(), lieu: lieu.value.trim(), details: details.value.trim() });
           } };
       }

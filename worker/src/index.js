@@ -260,7 +260,7 @@ function clean(name, d) {
     ids.add(id);
     const base = { id, club: oneOf(o.club, CLUBS, 'Club'), titre: text(o.titre, 140, true) };
     if (name === 'actus') return { ...base, rubrique: text(o.rubrique, 40), date: date(o.date, true), dateTexte: text(o.dateTexte, 40), image: media(o.image), lien: link(o.lien), fin: date(o.fin) };
-    if (name === 'evenements') return { ...base, type: oneOf(o.type, ['Stages', 'Tournois', 'Soirées', 'Engagement', 'Assemblées'], 'Type'), date: date(o.date), dateFin: date(o.dateFin), mois: month(o.mois), periode: text(o.periode, 40), heure: text(o.heure, 30), lieu: text(o.lieu, 120), details: text(o.details, 300) };
+    if (name === 'evenements') return { ...base, type: oneOf(o.type, ['Stages', 'Tournois', 'Soirées', 'Engagement', 'Assemblées'], 'Type'), date: date(o.date), dateFin: date(o.dateFin), mois: month(o.mois), periode: text(o.periode, 40), heure: text(o.heure, 30), lieu: text(o.lieu, 120), details: text(o.details, 300), image: media(o.image) };
     if (name === 'albums') {
       if (!o.mineursFloutes) throw err(400, `Album « ${base.titre} » : confirmez que les visages des mineurs sont floutés (ou qu’il n’y en a pas).`);
       const photos = Array.isArray(o.photos) ? o.photos.map(media).filter(Boolean).slice(0, 60) : [];

@@ -113,6 +113,7 @@ a{color:#0D1117}a:hover{color:#C2361B}
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px">
           <sc-for list="{{events}}" as="e" hint-placeholder-count="3">
             <a href="Evenements.dc.html" style="text-decoration: none; background: #FFFFFF; border-radius: 8px; padding: 14px 16px; display: flex; gap: 14px; align-items: center; border-left: 5px solid {{e.color}}">
+              <sc-if value="{{e.img}}"><img src="{{e.img}}" alt="" loading="lazy" style="width: 48px; height: 48px; flex: none; object-fit: contain; border-radius: 6px; background: #F4F2EE"></sc-if>
               <div style="width: 56px; flex: none; text-align: center">
                 <div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 28px; line-height: 1">{{e.d}}</div>
                 <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; text-transform: uppercase">{{e.m}}</div>
@@ -242,7 +243,7 @@ class Component extends DCLogic {
       .filter(keep).slice(0, 2).map(deco).map((n) => ({ ...n, bg: n.img ? `#D9D5CC url(${n.img}) center / cover no-repeat` : '#D9D5CC', phTxt: n.img ? '' : '[Photo]', href: n.href || '#' }));
 
     // agenda : fichier data/evenements.json (espace admin)
-    const events = Contenu.evenements().map((e) => ({ club: e.club, d: e.jour, m: e.moisCourt, type: e.type.replace(/s$/, ''), title: e.titre }))
+    const events = Contenu.evenements().map((e) => ({ club: e.club, d: e.jour, m: e.moisCourt, type: e.type.replace(/s$/, ''), title: e.titre, img: e.image || '' }))
       .filter(keep).slice(0, 2).map((e) => ({ ...e, color: e.club === 'commun' ? '#0D1117' : colorOf(e.club) }));
 
     const filterCaption = club === 'tous' ? 'Les deux clubs' : (club === 'bcl' ? 'BCL · filles' : 'USBL · garçons') + ' + communes';

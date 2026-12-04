@@ -56,6 +56,7 @@ a{color:#0D1117}a:hover{color:#C2361B}
         <h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; border-bottom: 2px solid #0D1117; padding-bottom: 6px">{{mo.name}}</h3>
         <sc-for list="{{mo.items}}" as="e" hint-placeholder-count="3">
           <div style="background: #FFFFFF; border-radius: 8px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
+            <sc-if value="{{e.img}}"><img src="{{e.img}}" alt="" loading="lazy" style="width: 60px; height: 60px; flex: none; object-fit: contain; border-radius: 6px; background: #F4F2EE"></sc-if>
             <div style="width: 64px; text-align: center">
               <div style="font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 34px; line-height: 1">{{e.day}}</div>
               <div style="font-size: 13px; color: #4A5260">{{e.dow}}</div>
@@ -124,7 +125,7 @@ class Component extends DCLogic {
     const club = (c) => c === 'usbl' ? { club: 'USBL · garçons', color: '#F2C14E', ink: '#0D1117' } : c === 'bcl' ? { club: 'BCL · filles', color: '#E0301E', ink: '#FFFFFF' } : { club: 'Commun', color: '#D9D5CC', ink: '#0D1117' };
     const ev = (day, dow, t, title, sub, c) => ({ day, dow, type: t, title, sub, ...club(c), href: t === 'Engagement' ? 'Engagements.dc.html' : '#', more: t === 'Engagement' ? 'Notre démarche →' : '', moreDisp: t === 'Engagement' ? 'inline-flex' : 'none', typeBg: t === 'Engagement' ? '#E0301E' : '#0D1117' });
     // agenda : fichier data/evenements.json (espace admin)
-    const raw = Contenu.parMois(Contenu.evenements().map((e) => ({ ...ev(e.jour, e.jourSemaine, e.type, e.titre, e.sousTitre, e.club), groupe: e.groupe })));
+    const raw = Contenu.parMois(Contenu.evenements().map((e) => ({ ...ev(e.jour, e.jourSemaine, e.type, e.titre, e.sousTitre, e.club), img: e.image || '', groupe: e.groupe })));
     const months = raw.map((m) => ({ ...m, items: m.items.filter((e) => type === 'Tous' || e.type === type) })).filter((m) => m.items.length);
     // albums : fichier data/albums.json (espace admin)
     const RAW = Contenu.albums().map((a) => [a.titre, a.sousTitre, a.club, a.photos || [], a.description]);
